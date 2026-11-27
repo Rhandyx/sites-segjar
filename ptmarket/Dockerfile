@@ -18,13 +18,15 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 # Variáveis temporárias seguras apenas para a fase de build
+ARG NEXT_PUBLIC_SITE_URL=https://ptmarket.pt
+ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
 ENV DOCKER_BUILD=true
 ENV PAYLOAD_SECRET=ptmarket-docker-build-placeholder-secret
 ENV DATABASE_PROVIDER=sqlite
 ENV DATABASE_URI=file:./data/build.db
 
 RUN mkdir -p /app/data /app/media /app/public
-RUN npm run build && rm -f /app/data/build.db*
+RUN NODE_OPTIONS="--no-deprecation --max-old-space-size=1536" npx next build --webpack && rm -f /app/data/build.db*
 
 # 3. Imagem final de produção
 FROM base AS runner

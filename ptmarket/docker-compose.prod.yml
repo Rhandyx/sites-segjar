@@ -1,0 +1,13 @@
+services:
+  app:
+    build:
+      args:
+        NEXT_PUBLIC_SITE_URL: https://ptmarket.pt
+    mem_limit: 512m
+    networks:
+      - default
+      - npm_default
+
+networks:
+  npm_default:
+    external: true
