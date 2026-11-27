@@ -1,0 +1,16 @@
+node_modules
+.next
+.git
+.env
+.env*.local
+data/*.db
+data/*.db-*
+data/*.sqlite*
+media/*
+!media/.gitkeep
+!data/.gitkeep
+coverage
+test-results
+playwright-report
+blob-report
+.DS_Store
